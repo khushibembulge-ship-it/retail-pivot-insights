@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Profit Pivot Insights</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Retail Chain Profit Insights</h1>
+      <p>Interactive Pivot Dashboard with Region & Month Slicers</p>
+    </div>
+    <a class="btn-download" href="retail_profit_insights.xlsx" download>Download Excel Report</a>
+  </header>
+
+  <section class="slicers">
+    <div class="slicer-group">
+      <label for="regionFilter">Region Slicer</label>
+      <select id="regionFilter">
+        <option value="All">All Regions</option>
+      </select>
+    </div>
+    <div class="slicer-group">
+      <label for="monthFilter">Month Slicer</label>
+      <select id="monthFilter">
+        <option value="All">All Months</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <div class="card"><span>Total Net Sales</span><strong id="kpiSales">₹0</strong></div>
+    <div class="card"><span>Total Profit</span><strong id="kpiProfit">₹0</strong></div>
+    <div class="card"><span>Profit Margin</span><strong id="kpiMargin">0%</strong></div>
+    <div class="card"><span>Transactions</span><strong id="kpiTxns">0</strong></div>
+  </section>
+
+  <section class="chart-grid">
+    <div class="card"><h3>Profit by Region</h3><canvas id="regionChart"></canvas></div>
+    <div class="card"><h3>Profit by Category</h3><canvas id="categoryChart"></canvas></div>
+    <div class="card full-width"><h3>Monthly Net Sales & Profit Trend</h3><canvas id="monthChart"></canvas></div>
+  </section>
+
+  <section class="lists-grid">
+    <div class="card"><h3>Top 5 Stores by Profit</h3><ul id="topStores"></ul></div>
+    <div class="card"><h3>Bottom 5 Stores by Profit</h3><ul id="bottomStores"></ul></div>
+    <div class="card"><h3>Top 5 Products by Profit</h3><ul id="topProducts"></ul></div>
+    <div class="card"><h3>Bottom 5 Products by Profit</h3><ul id="bottomProducts"></ul></div>
+  </section>
+
+  <section class="card insights-box">
+    <h3>5 Key Business Insights</h3>
+    <ol id="insightsList">
+      <li><strong>Regional Profit Leader:</strong> Compare which region generates the highest total profit and focus expansion there.</li>
+      <li><strong>Store Performance Gap:</strong> Top stores drive steady profit while bottom stores need audits for excessive discounting.</li>
+      <li><strong>Category Margin Mix:</strong> High-margin categories deliver better returns per unit sold than low-margin accessories.</li>
+      <li><strong>Product Winners vs Losers:</strong> Bundle or reprice bottom-5 products to improve overall net margin.</li>
+      <li><strong>Seasonal Peak Planning:</strong> Stock high-demand products ahead of the peak profit month to prevent stockouts.</li>
+    </ol>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
